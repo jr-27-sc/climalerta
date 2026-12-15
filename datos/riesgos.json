@@ -1,0 +1,470 @@
+{
+  "aviso": "Datos de prueba creados para el Hackathon AWS desde Cero 2026. Las probabilidades son ilustrativas, no son pronósticos oficiales.",
+  "evento": "Fenómeno El Niño",
+  "paises": {
+    "peru": {
+      "nombre": "Perú",
+      "emergencias": "Bomberos 116 · Policía 105 · Línea de salud 113",
+      "fuentes_oficiales": [
+        "SENAMHI",
+        "INDECI",
+        "Ministerio de Salud (MINSA)"
+      ]
+    },
+    "mexico": {
+      "nombre": "México",
+      "emergencias": "Emergencias 911",
+      "fuentes_oficiales": [
+        "Servicio Meteorológico Nacional (SMN)",
+        "CENAPRED",
+        "Protección Civil"
+      ]
+    },
+    "eeuu": {
+      "nombre": "Estados Unidos",
+      "emergencias": "Emergencias 911",
+      "fuentes_oficiales": [
+        "National Weather Service (NOAA)",
+        "National Hurricane Center",
+        "Ready.gov (FEMA)"
+      ]
+    }
+  },
+  "ubicaciones": [
+    {
+      "id": "lima",
+      "pais": "peru",
+      "nombre": "Lima",
+      "resumen": "El Niño costero sube la temperatura del mar y del aire. En Lima eso significa más calor, más humedad y más zancudos que transmiten el dengue.",
+      "riesgos": [
+        {
+          "tipo": "Dengue",
+          "categoria": "salud",
+          "probabilidad": 70,
+          "por_que": "El calor y la humedad hacen que el zancudo Aedes aegypti se reproduzca más rápido en agua estancada.",
+          "consejos": [
+            "Tapa bien los baldes, tanques y cilindros donde guardas agua.",
+            "Cambia el agua de floreros y bebederos de mascotas cada 2 o 3 días y escobilla sus paredes.",
+            "Elimina llantas, botellas y latas donde se pueda juntar agua.",
+            "Usa repelente y mosquiteros, sobre todo para bebés y adultos mayores.",
+            "Prefiere ropa de manga larga al amanecer y al atardecer."
+          ],
+          "meses": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "tipo": "Calor intenso",
+          "categoria": "clima",
+          "probabilidad": 55,
+          "por_que": "El mar más caliente frente a la costa eleva la temperatura en verano.",
+          "consejos": [
+            "Toma agua seguido, aunque no tengas sed.",
+            "Evita el sol fuerte entre las 10 a. m. y las 4 p. m.",
+            "Usa gorro, ropa ligera y bloqueador.",
+            "Revisa que niños y adultos mayores estén frescos e hidratados.",
+            "Nunca dejes a niños ni mascotas dentro de un auto cerrado."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tipo": "Huaicos en zonas altas",
+          "categoria": "clima",
+          "probabilidad": 30,
+          "por_que": "Las lluvias en la sierra pueden bajar por las quebradas hacia Chosica, Lurigancho y otras zonas altas de Lima.",
+          "consejos": [
+            "Si vives cerca de una quebrada o del río, conoce tu ruta de evacuación.",
+            "Ten lista una mochila de emergencia con agua, linterna y documentos.",
+            "Sigue los avisos de SENAMHI e INDECI."
+          ],
+          "meses": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "lat": -12.046,
+      "lon": -77.043
+    },
+    {
+      "id": "piura",
+      "pais": "peru",
+      "nombre": "Piura",
+      "resumen": "En el norte del Perú, El Niño suele traer lluvias muy fuertes. El mayor peligro son las inundaciones y el desborde de ríos, y después de las lluvias sube el dengue.",
+      "riesgos": [
+        {
+          "tipo": "Inundaciones y desborde de ríos",
+          "categoria": "clima",
+          "probabilidad": 75,
+          "por_que": "Las lluvias intensas de El Niño hacen crecer el río Piura y las quebradas.",
+          "consejos": [
+            "Prepara una mochila de emergencia: agua, alimentos que no se malogran, linterna, radio a pilas, botiquín básico y documentos en una bolsa plástica.",
+            "Identifica las zonas altas y seguras de tu barrio y cómo llegar a ellas.",
+            "No cruces calles inundadas ni ríos, ni a pie ni en auto.",
+            "Si el agua entra a tu casa, corta la electricidad.",
+            "Guarda documentos y objetos de valor en lugares altos."
+          ],
+          "meses": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tipo": "Dengue",
+          "categoria": "salud",
+          "probabilidad": 70,
+          "por_que": "El agua que queda empozada después de las lluvias es criadero de zancudos.",
+          "consejos": [
+            "Después de cada lluvia, vacía el agua acumulada en patios, techos y macetas.",
+            "Tapa los recipientes donde guardas agua y escobíllalos cada semana.",
+            "Usa repelente y mosquiteros, sobre todo para niños y adultos mayores."
+          ],
+          "meses": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tipo": "Carreteras cortadas",
+          "categoria": "clima",
+          "probabilidad": 50,
+          "por_que": "Los huaicos y las crecidas pueden cortar caminos y aislar a las comunidades por días.",
+          "consejos": [
+            "Ten una reserva de agua y alimentos para al menos 3 días.",
+            "Antes de viajar, revisa el estado de las vías.",
+            "Acuerda con tu familia un punto de encuentro si se separan."
+          ],
+          "meses": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "lat": -5.194,
+      "lon": -80.632
+    },
+    {
+      "id": "cusco",
+      "pais": "peru",
+      "nombre": "Cusco",
+      "resumen": "En la sierra sur del Perú, El Niño suele traer menos lluvia de la normal. Eso puede causar escasez de agua y noches más frías con heladas.",
+      "riesgos": [
+        {
+          "tipo": "Escasez de agua",
+          "categoria": "clima",
+          "probabilidad": 50,
+          "por_que": "Con menos lluvia bajan los manantiales y las reservas de agua.",
+          "consejos": [
+            "Guarda agua en recipientes limpios y bien tapados.",
+            "Revisa y repara fugas en caños y tanques.",
+            "Reutiliza el agua cuando se pueda, por ejemplo para el inodoro o las plantas."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tipo": "Heladas",
+          "categoria": "clima",
+          "probabilidad": 45,
+          "por_que": "Los cielos despejados hacen que las noches sean más frías.",
+          "consejos": [
+            "Abriga bien a niños y adultos mayores, sobre todo de noche.",
+            "Si usas brasero o cocina a leña, mantén el ambiente ventilado y nunca duermas con el fuego encendido.",
+            "Protege a tus animales y cultivos en las noches más frías."
+          ],
+          "meses": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "tipo": "Lluvias fuertes localizadas",
+          "categoria": "clima",
+          "probabilidad": 25,
+          "por_que": "Aunque llueva menos en total, puede haber tormentas fuertes en pocas horas.",
+          "consejos": [
+            "Mantén limpias las canaletas y desagües del techo.",
+            "Sigue los avisos de SENAMHI."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "lat": -13.532,
+      "lon": -71.967
+    },
+    {
+      "id": "cdmx",
+      "pais": "mexico",
+      "nombre": "Ciudad de México",
+      "resumen": "En el centro de México, los años de El Niño suelen tener temporadas de lluvia más débiles. Eso presiona el abasto de agua y trae más días de calor.",
+      "riesgos": [
+        {
+          "tipo": "Escasez de agua",
+          "categoria": "clima",
+          "probabilidad": 65,
+          "por_que": "Menos lluvia significa presas más bajas y más cortes o tandeos de agua.",
+          "consejos": [
+            "Guarda agua en recipientes limpios y bien tapados.",
+            "Repara fugas y usa cubeta en lugar de manguera.",
+            "Ten agua potable embotellada para beber por si hay cortes."
+          ],
+          "meses": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tipo": "Ondas de calor",
+          "categoria": "clima",
+          "probabilidad": 55,
+          "por_que": "La falta de nubes y lluvia hace que las temperaturas suban por varios días seguidos.",
+          "consejos": [
+            "Toma agua seguido y evita el sol entre las 11 a. m. y las 4 p. m.",
+            "Revisa a vecinos y familiares mayores que viven solos.",
+            "Nunca dejes a niños ni mascotas dentro de un auto cerrado."
+          ],
+          "meses": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tipo": "Dengue",
+          "categoria": "salud",
+          "probabilidad": 30,
+          "por_que": "El calor y el agua almacenada en casa pueden atraer zancudos.",
+          "consejos": [
+            "Tapa los recipientes donde guardas agua.",
+            "Cambia el agua de floreros y bebederos cada 2 o 3 días."
+          ],
+          "meses": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "lat": 19.433,
+      "lon": -99.133
+    },
+    {
+      "id": "bcs",
+      "pais": "mexico",
+      "nombre": "Baja California Sur",
+      "resumen": "En el Pacífico mexicano, El Niño suele favorecer más huracanes y más intensos. Baja California Sur está entre las zonas más expuestas.",
+      "riesgos": [
+        {
+          "tipo": "Huracanes del Pacífico",
+          "categoria": "clima",
+          "probabilidad": 65,
+          "por_que": "El mar más caliente en el Pacífico da más energía a las tormentas.",
+          "consejos": [
+            "Prepara una mochila de emergencia con agua, alimentos, linterna, radio a pilas, botiquín básico y documentos.",
+            "Conoce el refugio temporal más cercano y la ruta para llegar.",
+            "Ante un aviso de huracán, asegura ventanas y objetos sueltos del patio.",
+            "Si te piden evacuar, hazlo de inmediato."
+          ],
+          "meses": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tipo": "Lluvias intensas e inundaciones",
+          "categoria": "clima",
+          "probabilidad": 45,
+          "por_que": "Los huracanes y tormentas dejan mucha lluvia en poco tiempo.",
+          "consejos": [
+            "No cruces arroyos ni calles inundadas.",
+            "Guarda documentos en bolsas plásticas y en un lugar alto."
+          ],
+          "meses": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "tipo": "Dengue",
+          "categoria": "salud",
+          "probabilidad": 40,
+          "por_que": "Después de las tormentas queda agua estancada.",
+          "consejos": [
+            "Vacía el agua acumulada después de cada lluvia.",
+            "Usa repelente y mosquiteros, sobre todo para niños."
+          ],
+          "meses": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "lat": 24.142,
+      "lon": -110.31
+    },
+    {
+      "id": "cancun",
+      "pais": "mexico",
+      "nombre": "Cancún (Quintana Roo)",
+      "lat": 21.161,
+      "lon": -86.851,
+      "resumen": "Cancún está en plena zona de huracanes del Caribe. En años de El Niño suelen formarse menos huracanes en el Atlántico, pero basta uno para causar daños, así que la preparación de junio a noviembre no cambia. El calor y la humedad también favorecen el dengue.",
+      "riesgos": [
+        {
+          "tipo": "Huracanes",
+          "categoria": "clima",
+          "probabilidad": 50,
+          "por_que": "El Caribe mexicano es de las zonas más expuestas a huracanes; El Niño puede reducir su número, pero no el peligro de uno fuerte.",
+          "consejos": [
+            "Prepara una mochila de emergencia con agua, alimentos que no se malogran, linterna, radio a pilas, botiquín básico y documentos en bolsa plástica.",
+            "Ubica el refugio temporal más cercano y la ruta para llegar.",
+            "Ante un aviso de huracán, asegura ventanas, puertas y objetos sueltos del patio o balcón.",
+            "Carga celulares y baterías externas, y guarda agua potable para varios días.",
+            "Si Protección Civil pide evacuar, hazlo de inmediato."
+          ],
+          "meses": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tipo": "Dengue",
+          "categoria": "salud",
+          "probabilidad": 40,
+          "por_que": "El calor y el agua que queda después de las lluvias son criadero de zancudos.",
+          "consejos": [
+            "Vacía el agua acumulada en macetas, cubetas y llantas después de cada lluvia.",
+            "Tapa los recipientes donde guardas agua.",
+            "Usa repelente y mosquiteros, sobre todo para niños y adultos mayores."
+          ],
+          "meses": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tipo": "Calor intenso",
+          "categoria": "clima",
+          "probabilidad": 35,
+          "por_que": "El mar más caliente mantiene temperaturas y humedad altas.",
+          "consejos": [
+            "Toma agua seguido y evita el sol entre las 11 a. m. y las 4 p. m.",
+            "Nunca dejes a niños ni mascotas dentro de un auto cerrado."
+          ],
+          "meses": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "california",
+      "pais": "eeuu",
+      "nombre": "Los Ángeles (California)",
+      "resumen": "En el sur de California, los inviernos de El Niño suelen ser mucho más lluviosos. Eso trae inundaciones repentinas y deslizamientos de tierra, sobre todo en zonas quemadas por incendios.",
+      "riesgos": [
+        {
+          "tipo": "Lluvias intensas e inundaciones repentinas",
+          "categoria": "clima",
+          "probabilidad": 60,
+          "por_que": "Las tormentas del Pacífico llegan con más fuerza y más seguido.",
+          "consejos": [
+            "Activa las alertas de emergencia en tu celular.",
+            "No cruces calles ni cauces inundados.",
+            "Ten lista una mochila de emergencia con agua, linterna y documentos."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tipo": "Deslizamientos de tierra",
+          "categoria": "clima",
+          "probabilidad": 45,
+          "por_que": "Los cerros sin vegetación, por ejemplo después de incendios, se deslizan con la lluvia.",
+          "consejos": [
+            "Si vives al pie de un cerro, presta atención a ruidos o grietas nuevas.",
+            "Sigue las órdenes de evacuación de inmediato."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tipo": "Marejadas en la costa",
+          "categoria": "clima",
+          "probabilidad": 40,
+          "por_que": "Las tormentas levantan olas más altas de lo normal.",
+          "consejos": [
+            "Aléjate de muelles y rocas durante las tormentas.",
+            "No dejes que los niños jueguen cerca del mar con oleaje fuerte."
+          ],
+          "meses": [
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "lat": 34.052,
+      "lon": -118.244
+    }
+  ],
+  "nota_temporadas": "Meses de temporada aproximados según el clima habitual de cada zona (dato de prueba). Fuera de temporada la probabilidad se reduce."
+}
