@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClimAlerta · Prevención ante El Niño para tu familia</title>
+<style>
+  :root {
+    --fondo: #f3f6f9; --panel: #fff; --texto: #1b2430; --suave: #5b6777; --borde: #dfe5ec;
+    --azul: #0b3d5c; --naranja: #ff9900; --alta: #c62828; --media: #b26a00; --baja: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+  header { background: linear-gradient(135deg, #0b3d5c, #145a86); color: #fff; padding: 20px 20px 18px; }
+  header h1 { margin: 0; font-size: 26px; }
+  header h1 span { color: var(--naranja); }
+  header p { margin: 4px 0 0; color: #d3e3ef; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 14px 40px; }
+  .ubic { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+  .nota { color: var(--suave); font-size: 14px; margin: 0 0 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .principal { border-left: 6px solid var(--alta); }
+  .principal h2 { margin: 0 0 6px; font-size: 21px; }
+  h3 { margin: 0 0 8px; font-size: 17px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; }
+  .Alta { background: var(--alta); } .Media { background: var(--media); } .Baja { background: var(--baja); }
+  .barra { height: 10px; background: #e9eef3; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .barra div { height: 100%; }
+  .riesgo .cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .porque { color: var(--suave); font-size: 14px; margin: 4px 0 8px; }
+  ul { margin: 6px 0 0; padding-left: 20px; } li { margin: 4px 0; line-height: 1.4; }
+  .salud { background: #fff4f4; border: 1px solid #f3c7c7; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-weight: 600; color: #8e1c1c; }
+  .perfil { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 6px 0 12px; }
+  .perfil label { display: flex; align-items: center; gap: 6px; }
+  button { background: var(--naranja); color: #111; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  button.sec { background: #e7edf3; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #plan { white-space: pre-wrap; line-height: 1.5; margin: 12px 0 4px; }
+  .fuente { color: var(--suave); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .arq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+  .caja { border: 1px solid var(--borde); border-radius: 8px; padding: 6px 9px; background: #fafbfc; }
+  footer { color: var(--suave); font-size: 13px; text-align: center; margin-top: 18px; }
+  #demo { margin-top: 10px; display: none; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  #demo button { font-size: 13px; padding: 6px 10px; }
+  a.discreto { color: var(--suave); }
+  .temp { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
+  .si { background: #fde8e8; color: #8e1c1c; } .no { background: #e8f3ea; color: #1f5f2a; }
+  .estacion { background: #eef5fb; border: 1px solid #cfe2f1; border-radius: 10px; padding: 9px 12px; margin: 10px 0 0; font-weight: 600; }
+  #demo select { font-size: 13px; padding: 5px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clim<span>Alerta</span></h1>
+  <p>Tu copiloto de prevención ante El Niño, según dónde estás</p>
+</header>
+<main>
+  <div class="ubic">📍 <span id="ubicacion">Detectando tu ubicación…</span></div>
+  <p class="nota" id="notaUbic">Tu ubicación se usa solo en tu navegador para elegir la zona más cercana. No se envía ni se guarda.</p>
+
+  <div id="contenido" style="display:none">
+    <div class="panel principal" id="principal"></div>
+    <div id="riesgos"></div>
+
+    <div class="panel">
+      <h3>Tu plan familiar</h3>
+      <p class="nota" style="margin:0">¿Quiénes viven en tu casa? ¿Vives del campo? El plan se adapta a ti.</p>
+      <div class="perfil">
+        <label><input type="checkbox" value="ninos"> Niños pequeños</label>
+        <label><input type="checkbox" value="mayores"> Adultos mayores</label>
+        <label><input type="checkbox" value="embarazo"> Embarazo</label>
+        <label><input type="checkbox" value="mascotas"> Mascotas</label>
+        <label><input type="checkbox" value="agricultor"> Soy agricultor (tengo una chacra)</label>
+      </div>
+      <button id="btnPlan">Crear mi plan con IA (Amazon Bedrock)</button>
+      <button id="btnAudio" class="sec" style="display:none">🔊 Escuchar (Amazon Polly)</button>
+      <p id="plan"></p>
+      <p class="fuente" id="fuentePlan"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="panel"><h3>En una emergencia</h3><p id="emergencias" style="margin:0"></p></div>
+      <div class="panel"><h3>Fuentes oficiales</h3><p class="nota" style="margin:0 0 4px">Confirma siempre los avisos con:</p><ul id="fuentes"></ul></div>
+    </div>
+
+    <div class="panel">
+      <h3>Cómo funciona</h3>
+      <div class="arq">
+        <span class="caja">Tu navegador (ubicación)</span>→
+        <span class="caja"><b>Amazon API Gateway</b></span>→
+        <span class="caja"><b>AWS Lambda</b></span>→
+        <span class="caja"><b>Amazon S3</b> riesgos</span>
+        <span class="caja"><b>Amazon Bedrock</b> plan</span>
+        <span class="caja"><b>Amazon Polly</b> voz</span>
+      </div>
+    </div>
+    <p class="nota" id="aviso"></p>
+  </div>
+  <p id="error" style="color:#c62828"></p>
+
+  <footer>
+    ClimAlerta · Hackathon AWS desde Cero 2026 · <a href="#" class="discreto" id="lnkDemo">Modo demo</a>
+    <div id="demo">
+      <button class="sec" data-id="lima">Lima, Perú</button>
+      <button class="sec" data-id="piura">Piura, Perú</button>
+      <button class="sec" data-id="cancun">Cancún, México</button>
+      <label style="font-size:13px">Mes simulado:
+        <select id="mesDemo">
+          <option value="">Su temporada alta</option>
+          <option value="01">enero</option><option value="02">febrero</option><option value="03">marzo</option>
+          <option value="04">abril</option><option value="05">mayo</option><option value="06">junio</option>
+          <option value="07">julio</option><option value="08">agosto</option><option value="09">septiembre</option>
+          <option value="10">octubre</option><option value="11">noviembre</option><option value="12">diciembre</option>
+        </select></label>
+      <button class="sec" data-id="gps">📍 Mi ubicación y fecha real</button>
+    </div>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const DEMO_DEFECTO = "lima";
+let zonas = [], actual = null, ultimoPlan = "", demoActual = null;
+// Fechas simuladas para el modo demo: la temporada de mayor riesgo de cada caso (dato de prueba).
+const FECHA_DEMO = { lima: "2027-03-10", piura: "2027-02-20", cancun: "2027-09-15" };
+const hoy = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+
+function el(tag, texto, clase) {
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+const color = n => n === "Alta" ? "var(--alta)" : n === "Media" ? "var(--media)" : "var(--baja)";
+
+function km(a, b, c, d) {
+  const R = 6371, r = x => x * Math.PI / 180;
+  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function tarjetaRiesgo(r, salud) {
+  const p = el("div", undefined, "panel riesgo");
+  const cab = el("div", undefined, "cab");
+  const titulo = el("h3", r.tipo);
+  titulo.appendChild(el("span", r.en_temporada ? "En temporada" : "Fuera de temporada (" + r.temporada + ")", "temp " + (r.en_temporada ? "si" : "no")));
+  cab.append(titulo, el("span", `${r.nivel} · ${r.probabilidad}%`, "badge " + r.nivel));
+  const barra = el("div", undefined, "barra");
+  const relleno = el("div");
+  relleno.style.width = r.probabilidad + "%";
+  relleno.style.background = color(r.nivel);
+  barra.appendChild(relleno);
+  const ul = el("ul");
+  r.consejos.forEach(c => ul.appendChild(el("li", c)));
+  p.append(cab, barra, el("p", r.por_que, "porque"), ul);
+  if (r.categoria === "salud") p.appendChild(el("div", "⚕️ " + salud, "salud"));
+  return p;
+}
+
+async function mostrar(id, textoUbic, nota, fecha) {
+  $("error").textContent = "";
+  try {
+    const r = await fetch("api/riesgos?id=" + encodeURIComponent(id) + "&fecha=" + encodeURIComponent(fecha || hoy()));
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const z = await r.json();
+    actual = z;
+    $("ubicacion").textContent = textoUbic || `${z.nombre}, ${z.pais}`;
+    if (nota) $("notaUbic").textContent = nota;
+
+    const top = z.riesgos[0];
+    const pr = $("principal");
+    pr.innerHTML = "";
+    pr.style.borderLeftColor = color(top.nivel);
+    pr.append(
+      el("p", `${z.evento} · ${z.nombre}, ${z.pais} · ${z.mes} de ${z.fecha.slice(0, 4)}`, "nota"),
+      el("h2", `Riesgo principal: ${top.tipo}`),
+      el("span", `Probabilidad ${top.nivel.toLowerCase()} · ${top.probabilidad}%`, "badge " + top.nivel),
+      el("p", z.resumen),
+      el("div", "🗓️ " + z.temporada, "estacion")
+    );
+
+    const cont = $("riesgos");
+    cont.innerHTML = "";
+    z.riesgos.forEach(x => cont.appendChild(tarjetaRiesgo(x, z.aviso_salud)));
+
+    $("emergencias").textContent = z.emergencias;
+    const f = $("fuentes"); f.innerHTML = "";
+    z.fuentes_oficiales.forEach(x => f.appendChild(el("li", x)));
+    $("aviso").textContent = "⚠️ " + z.aviso + " Todo lo que ves son sugerencias de prevención.";
+    $("plan").textContent = ""; $("fuentePlan").textContent = ""; $("btnAudio").style.display = "none";
+    $("contenido").style.display = "block";
+  } catch (e) {
+    $("error").textContent = "No se pudo cargar la información: " + e.message;
+  }
+}
+
+function modoDemo(id, motivo) {
+  const z = zonas.find(x => x.id === id) || zonas[0];
+  demoActual = z.id;
+  const mes = $("mesDemo").value;
+  const fecha = mes ? "2027-" + mes + "-15" : (FECHA_DEMO[z.id] || hoy());
+  mostrar(z.id, `${z.nombre}, ${z.pais} (modo demo)`,
+          motivo || "Modo demo: simulamos que estás en esta zona y en esta fecha.", fecha);
+}
+
+function detectar() {
+  $("ubicacion").textContent = "Detectando tu ubicación…";
+  if (!navigator.geolocation) return modoDemo(DEMO_DEFECTO, "Tu navegador no permite detectar la ubicación. Mostramos el modo demo.");
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: la, longitude: lo } = pos.coords;
+    let mejor = null, dist = Infinity;
+    for (const z of zonas) {
+      const d = km(la, lo, z.lat, z.lon);
+      if (d < dist) { dist = d; mejor = z; }
+    }
+    const nota = dist > 300
+      ? `Aún no tenemos datos de tu zona. Te mostramos la más cercana, a unos ${Math.round(dist)} km.`
+      : "Detectamos tu zona en tu navegador. Tu ubicación no se envía ni se guarda.";
+    mostrar(mejor.id, `Estás cerca de ${mejor.nombre}, ${mejor.pais}`, nota);
+  }, () => modoDemo(DEMO_DEFECTO, "No pudimos usar tu ubicación (permiso negado o no disponible). Mostramos el modo demo."),
+  { timeout: 8000, maximumAge: 600000 });
+}
+
+async function crearPlan() {
+  if (!actual) return;
+  const btn = $("btnPlan");
+  btn.disabled = true;
+  $("plan").textContent = "Preparando tu plan…"; $("fuentePlan").textContent = "";
+  const perfil = [...document.querySelectorAll(".perfil input:checked")].map(x => x.value);
+  try {
+    const r = await fetch("api/plan", { method: "POST", headers: { "content-type": "application/json" },
+                                         body: JSON.stringify({ id: actual.id, fecha: actual.fecha, perfil }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const p = await r.json();
+    ultimoPlan = p.texto;
+    $("plan").textContent = p.texto;
+    $("fuentePlan").textContent = "Fuente: " + p.fuente + " · Son sugerencias, no reemplazan los avisos oficiales.";
+    $("btnAudio").style.display = "inline-block";
+  } catch (e) {
+    $("plan").textContent = "No se pudo crear el plan: " + e.message;
+  } finally { btn.disabled = false; }
+}
+
+async function escuchar() {
+  const btn = $("btnAudio");
+  btn.disabled = true;
+  try {
+    const r = await fetch("api/audio", { method: "POST", headers: { "content-type": "application/json" },
+                                          body: JSON.stringify({ texto: ultimoPlan }) });
+    const a = await r.json();
+    if (a.audio) {
+      await new Audio("data:audio/mpeg;base64," + a.audio).play();
+    } else if ("speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(ultimoPlan.replace(/- /g, ""));
+      u.lang = "es-ES"; speechSynthesis.speak(u);
+    }
+  } catch (e) { $("error").textContent = "No se pudo reproducir el audio: " + e.message; }
+  finally { btn.disabled = false; }
+}
+
+$("btnPlan").addEventListener("click", crearPlan);
+$("btnAudio").addEventListener("click", escuchar);
+$("lnkDemo").addEventListener("click", e => {
+  e.preventDefault();
+  const d = $("demo"); d.style.display = d.style.display === "flex" ? "none" : "flex";
+});
+$("mesDemo").addEventListener("change", () => { if (demoActual) modoDemo(demoActual); });
+document.querySelectorAll("#demo button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.id === "gps") { demoActual = null; detectar(); } else modoDemo(b.dataset.id);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
+
+(async () => {
+  try {
+    const r = await fetch("api/ubicaciones");
+    zonas = await r.json();
+  } catch (e) { $("error").textContent = "No se pudieron cargar las zonas: " + e.message; return; }
+  const demo = new URLSearchParams(location.search).get("demo");
+  if (demo) { $("demo").style.display = "flex"; modoDemo(demo); } else detectar();
+})();
+</script>
+</body>
+</html>
