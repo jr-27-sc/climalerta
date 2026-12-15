@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+empaquetado.yaml
+.DS_Store
+empaquetado.yaml

@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  ClimAlerta - Hackathon AWS desde Cero 2026 (reto Copilotos inteligentes).
+  Copiloto de prevención ante El Niño según tu ubicación y la temporada,
+  con S3, Lambda, API Gateway, Bedrock y Polly.
+
+Parameters:
+  ModeloBedrock:
+    Type: String
+    Default: us.amazon.nova-2-lite-v1:0
+    Description: Modelo de Amazon Bedrock para el plan familiar (si falla, la app prueba otros modelos Nova).
+
+Resources:
+  # Amazon S3: aquí viven los datos de prueba por zona (riesgos.json). Es privado.
+  DatosBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # Amazon API Gateway (HTTP API): la URL pública, con límite de peticiones para evitar abusos.
+  ClimAlertaApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  # AWS Lambda: sirve la página, calcula riesgo por zona y temporada, y llama a Bedrock y Polly.
+  ClimAlertaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 30
+      Environment:
+        Variables:
+          DATA_BUCKET: !Ref DatosBucket
+          MODEL_ID: !Ref ModeloBedrock
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref DatosBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        Pagina:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimAlertaApi
+            Path: /
+            Method: GET
+        Ubicaciones:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimAlertaApi
+            Path: /api/ubicaciones
+            Method: GET
+        Riesgos:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimAlertaApi
+            Path: /api/riesgos
+            Method: GET
+        Plan:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimAlertaApi
+            Path: /api/plan
+            Method: POST
+        Audio:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimAlertaApi
+            Path: /api/audio
+            Method: POST
+
+Outputs:
+  UrlDemo:
+    Description: URL pública de la demo
+    Value: !Sub "https://${ClimAlertaApi}.execute-api.${AWS::Region}.amazonaws.com/"
+  DatosBucketName:
+    Description: Bucket de S3 con los datos de prueba
+    Value: !Ref DatosBucket
