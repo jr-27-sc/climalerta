@@ -2,10 +2,11 @@
 
 **Tu copiloto de prevención ante El Niño, según dónde estás y la época del año.**
 
-Proyecto para el **Hackathon AWS desde Cero 2026** (Código Facilito) · Reto: **SOCIAL**
-Autor: JUNIOR
+Proyecto para el **Hackathon AWS desde Cero 2026** (Código Facilito) · Reto: **Impacto social**
 
-- **Demo en línea:** PEGA-AQUÍ-TU-URL
+Autor: **Junior Huamani**
+
+- **Demo en línea:** https://5qxerq1nvc.execute-api.us-east-2.amazonaws.com/
 - **Modo demo (para probar otros lugares):** agrega `?demo=lima`, `?demo=piura` o `?demo=cancun` al final de la URL, o usa el enlace "Modo demo" al pie de la página.
 
 ![Arquitectura](docs/arquitectura.png)
