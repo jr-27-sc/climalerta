@@ -28,6 +28,8 @@
   .barra div { height: 100%; }
   .riesgo .cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .badge { white-space: nowrap; }
+  button.wa { background: #25d366; color: #fff; margin-left: 6px; }
+  @media (max-width: 640px) { button.wa { margin: 8px 0 0; } }
   @media (max-width: 640px) { .riesgo .cab { flex-wrap: wrap; } header h1 { font-size: 24px; } #btnEscuchar { right: 12px; bottom: 12px; padding: 12px 16px; font-size: 15px; } }
   .porque { color: var(--suave); font-size: 14px; margin: 4px 0 8px; }
   ul { margin: 6px 0 0; padding-left: 20px; } li { margin: 4px 0; line-height: 1.4; }
@@ -80,6 +82,7 @@
         <label><input type="checkbox" value="agricultor"> Soy agricultor (tengo una chacra)</label>
       </div>
       <button id="btnPlan">Crear mi plan</button>
+      <button id="btnWhatsapp" class="wa">📲 Compartir por WhatsApp</button>
       <p id="plan"></p>
       <p class="fuente" id="fuentePlan"></p>
     </div>
@@ -270,6 +273,17 @@ function textoParaLeer() {
   return [intro, cuerpo, emergenciasParaLeer()].filter(Boolean).join("\n");
 }
 
+// Comparte por WhatsApp el plan (o los consejos de la zona) y los números de emergencia.
+function compartirWhatsapp() {
+  if (!actual) return;
+  const cuerpo = ultimoPlan || planBase || consejosDePagina();
+  const titulo = ultimoPlan ? `Mi plan familiar de prevención para ${actual.nombre}:` : `Consejos de prevención para ${actual.nombre}:`;
+  const texto = [ "🌦️ ClimAlerta", titulo, cuerpo,
+                  "📞 Números de emergencia: " + (actual.emergencias || ""),
+                  "Revisa tu zona aquí: " + location.origin + "/" ].join("\n\n");
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+}
+
 function detenerAudio() {
   if (sonando) { sonando.pause(); sonando = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -301,6 +315,7 @@ async function escuchar() {
 
 $("btnPlan").addEventListener("click", crearPlan);
 $("btnEscuchar").addEventListener("click", escuchar);
+$("btnWhatsapp").addEventListener("click", compartirWhatsapp);
 $("lnkDemo").addEventListener("click", e => {
   e.preventDefault();
   const d = $("demo"); d.style.display = d.style.display === "flex" ? "none" : "flex";
