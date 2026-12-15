@@ -273,7 +273,7 @@ def plan(z: dict, perfil: list) -> dict:
 # 3. Audio: Amazon Polly
 # ---------------------------------------------------------------------------
 def audio(texto: str) -> dict:
-    limpio = texto.replace("- ", "").strip()[:1500]
+    limpio = texto.replace("- ", "").strip()[:2900]
     if os.environ.get("DATA_DIR"):
         return {"audio": None, "fuente": "Sin AWS en pruebas locales"}
     import boto3

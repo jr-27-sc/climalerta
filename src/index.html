@@ -49,6 +49,9 @@
   .si { background: #fde8e8; color: #8e1c1c; } .no { background: #e8f3ea; color: #1f5f2a; }
   .estacion { background: #eef5fb; border: 1px solid #cfe2f1; border-radius: 10px; padding: 9px 12px; margin: 10px 0 0; font-weight: 600; }
   #demo select { font-size: 13px; padding: 5px; border-radius: 8px; }
+  #btnEscuchar { position: fixed; right: 16px; bottom: 16px; z-index: 10; border-radius: 999px; padding: 14px 20px;
+                 font-size: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.25); display: none; }
+  main { padding-bottom: 90px; }
 </style>
 </head>
 <body>
@@ -74,8 +77,7 @@
         <label><input type="checkbox" value="mascotas"> Mascotas</label>
         <label><input type="checkbox" value="agricultor"> Soy agricultor (tengo una chacra)</label>
       </div>
-      <button id="btnPlan">Crear mi plan con IA (Amazon Bedrock)</button>
-      <button id="btnAudio" class="sec" style="display:none">🔊 Escuchar (Amazon Polly)</button>
+      <button id="btnPlan">Crear mi plan</button>
       <p id="plan"></p>
       <p class="fuente" id="fuentePlan"></p>
     </div>
@@ -85,17 +87,6 @@
       <div class="panel"><h3>Fuentes oficiales</h3><p class="nota" style="margin:0 0 4px">Confirma siempre los avisos con:</p><ul id="fuentes"></ul></div>
     </div>
 
-    <div class="panel">
-      <h3>Cómo funciona</h3>
-      <div class="arq">
-        <span class="caja">Tu navegador (ubicación)</span>→
-        <span class="caja"><b>Amazon API Gateway</b></span>→
-        <span class="caja"><b>AWS Lambda</b></span>→
-        <span class="caja"><b>Amazon S3</b> riesgos</span>
-        <span class="caja"><b>Amazon Bedrock</b> plan</span>
-        <span class="caja"><b>Amazon Polly</b> voz</span>
-      </div>
-    </div>
     <p class="nota" id="aviso"></p>
   </div>
   <p id="error" style="color:#c62828"></p>
@@ -118,11 +109,12 @@
     </div>
   </footer>
 </main>
+<button id="btnEscuchar" aria-label="Escuchar consejos">🔊 Escuchar consejos</button>
 
 <script>
 const $ = id => document.getElementById(id);
 const DEMO_DEFECTO = "lima";
-let zonas = [], actual = null, ultimoPlan = "", demoActual = null;
+let zonas = [], actual = null, ultimoPlan = "", planBase = "", demoActual = null, sonando = null;
 // Fechas simuladas para el modo demo: la temporada de mayor riesgo de cada caso (dato de prueba).
 const FECHA_DEMO = { lima: "2027-03-10", piura: "2027-02-20", cancun: "2027-09-15" };
 const hoy = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
@@ -189,7 +181,9 @@ async function mostrar(id, textoUbic, nota, fecha) {
     const f = $("fuentes"); f.innerHTML = "";
     z.fuentes_oficiales.forEach(x => f.appendChild(el("li", x)));
     $("aviso").textContent = "⚠️ " + z.aviso + " Todo lo que ves son sugerencias de prevención.";
-    $("plan").textContent = ""; $("fuentePlan").textContent = ""; $("btnAudio").style.display = "none";
+    $("plan").textContent = ""; $("fuentePlan").textContent = ""; ultimoPlan = ""; planBase = "";
+    detenerAudio(); $("btnEscuchar").style.display = "block";
+    cargarPlanBase(z);
     $("contenido").style.display = "block";
   } catch (e) {
     $("error").textContent = "No se pudo cargar la información: " + e.message;
@@ -236,32 +230,75 @@ async function crearPlan() {
     const p = await r.json();
     ultimoPlan = p.texto;
     $("plan").textContent = p.texto;
-    $("fuentePlan").textContent = "Fuente: " + p.fuente + " · Son sugerencias, no reemplazan los avisos oficiales.";
-    $("btnAudio").style.display = "inline-block";
+    $("fuentePlan").textContent = "Son sugerencias, no reemplazan los avisos oficiales. Toca \"Escuchar consejos\" para oír tu plan.";
   } catch (e) {
     $("plan").textContent = "No se pudo crear el plan: " + e.message;
   } finally { btn.disabled = false; }
 }
 
+// Plan por defecto (sin elegir nada): se pide en segundo plano para que el botón responda rápido.
+async function cargarPlanBase(z) {
+  try {
+    const r = await fetch("api/plan", { method: "POST", headers: { "content-type": "application/json" },
+                                         body: JSON.stringify({ id: z.id, fecha: z.fecha, perfil: [] }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const p = await r.json();
+    if (actual && actual.id === z.id && actual.fecha === z.fecha) planBase = p.texto;
+  } catch (e) { /* si falla, se leen los consejos de la página */ }
+}
+
+function consejosDePagina() {
+  const z = actual, top = z.riesgos[0];
+  const lineas = [`Riesgo principal: ${top.tipo}, con probabilidad ${top.nivel.toLowerCase()}.`];
+  z.riesgos.filter(x => x.en_temporada).slice(0, 2).forEach(x => x.consejos.slice(0, 2).forEach(c => lineas.push(c)));
+  if (lineas.length === 1) top.consejos.slice(0, 3).forEach(c => lineas.push(c));
+  return lineas.join("\n");
+}
+
+// Los números se leen dígito por dígito: "1 1 6".
+function emergenciasParaLeer() {
+  const partes = (actual.emergencias || "").split("·").map(x => x.trim()).filter(Boolean)
+    .map(x => x.replace(/\d+/g, n => n.split("").join(" ")));
+  return partes.length ? "Números de emergencia: " + partes.join(". ") + "." : "";
+}
+
+function textoParaLeer() {
+  const intro = ultimoPlan ? "Tu plan familiar." : `Consejos para ${actual.nombre}.`;
+  const cuerpo = ultimoPlan || planBase || consejosDePagina();
+  return [intro, cuerpo, emergenciasParaLeer()].filter(Boolean).join("\n");
+}
+
+function detenerAudio() {
+  if (sonando) { sonando.pause(); sonando = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("btnEscuchar").textContent = "🔊 Escuchar consejos";
+}
+
 async function escuchar() {
-  const btn = $("btnAudio");
-  btn.disabled = true;
+  const btn = $("btnEscuchar");
+  if (!actual) return;
+  if (sonando || ("speechSynthesis" in window && speechSynthesis.speaking)) return detenerAudio();
+  const texto = textoParaLeer();
+  btn.disabled = true; btn.textContent = "⏳ Preparando audio…";
   try {
     const r = await fetch("api/audio", { method: "POST", headers: { "content-type": "application/json" },
-                                          body: JSON.stringify({ texto: ultimoPlan }) });
+                                          body: JSON.stringify({ texto }) });
     const a = await r.json();
+    btn.textContent = "⏹ Detener";
     if (a.audio) {
-      await new Audio("data:audio/mpeg;base64," + a.audio).play();
+      sonando = new Audio("data:audio/mpeg;base64," + a.audio);
+      sonando.addEventListener("ended", detenerAudio);
+      await sonando.play();
     } else if ("speechSynthesis" in window) {
-      const u = new SpeechSynthesisUtterance(ultimoPlan.replace(/- /g, ""));
-      u.lang = "es-ES"; speechSynthesis.speak(u);
-    }
-  } catch (e) { $("error").textContent = "No se pudo reproducir el audio: " + e.message; }
+      const u = new SpeechSynthesisUtterance(texto.replace(/- /g, ""));
+      u.lang = "es-ES"; u.onend = detenerAudio; speechSynthesis.speak(u);
+    } else detenerAudio();
+  } catch (e) { detenerAudio(); $("error").textContent = "No se pudo reproducir el audio: " + e.message; }
   finally { btn.disabled = false; }
 }
 
 $("btnPlan").addEventListener("click", crearPlan);
-$("btnAudio").addEventListener("click", escuchar);
+$("btnEscuchar").addEventListener("click", escuchar);
 $("lnkDemo").addEventListener("click", e => {
   e.preventDefault();
   const d = $("demo"); d.style.display = d.style.display === "flex" ? "none" : "flex";
