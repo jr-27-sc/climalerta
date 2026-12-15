@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="800" y="62" text-anchor="middle" font-size="38" font-weight="700" fill="#0f172a">ClimAlerta · Cómo funciona</text>
+
+  <!-- Recuadro de CloudFormation -->
+  <rect x="470" y="105" width="1100" height="770" rx="24" fill="#fff7ed" stroke="#f59e0b" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="1020" y="852" text-anchor="middle" font-size="24" font-weight="600" fill="#b45309">Lo construye AWS CloudFormation con un solo archivo</text>
+
+  <!-- Teléfono -->
+  <rect x="60" y="330" width="200" height="260" rx="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+  <rect x="80" y="365" width="160" height="180" rx="10" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"/>
+  <circle cx="160" cy="568" r="9" fill="#0284c7"/>
+  <text x="160" y="440" text-anchor="middle" font-size="26" font-weight="700" fill="#0c4a6e">Teléfono</text>
+  <text x="160" y="474" text-anchor="middle" font-size="26" font-weight="700" fill="#0c4a6e">de Rosa</text>
+  <text x="160" y="506" text-anchor="middle" font-size="18" fill="#475569">(ejemplo)</text>
+
+  <!-- Ida y vuelta -->
+  <line x1="265" y1="415" x2="515" y2="415" stroke="#334155" stroke-width="4" marker-end="url(#f)"/>
+  <text x="390" y="360" text-anchor="middle" font-size="19" fill="#0f172a">"Estoy en Piura,</text>
+  <text x="390" y="386" text-anchor="middle" font-size="19" fill="#0f172a">tengo niños y chacra"</text>
+  <line x1="515" y1="505" x2="265" y2="505" stroke="#16a34a" stroke-width="4" marker-end="url(#g)"/>
+  <text x="365" y="540" text-anchor="middle" font-size="19" fill="#166534">Plan escrito</text>
+  <text x="365" y="566" text-anchor="middle" font-size="19" fill="#166534">+ audio + WhatsApp</text>
+
+  <!-- API Gateway -->
+  <rect x="520" y="385" width="250" height="150" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="645" y="440" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">Puerta de entrada</text>
+  <text x="645" y="474" text-anchor="middle" font-size="20" fill="#b45309">Amazon API Gateway</text>
+  <text x="645" y="504" text-anchor="middle" font-size="17" fill="#475569">recibe los pedidos</text>
+
+  <line x1="772" y1="460" x2="838" y2="460" stroke="#334155" stroke-width="4" marker-end="url(#f)"/>
+
+  <!-- Lambda -->
+  <rect x="845" y="385" width="250" height="150" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="970" y="440" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">Cerebro</text>
+  <text x="970" y="474" text-anchor="middle" font-size="20" fill="#b45309">AWS Lambda</text>
+  <text x="970" y="504" text-anchor="middle" font-size="17" fill="#475569">calcula los peligros</text>
+
+  <!-- S3 -->
+  <line x1="970" y1="538" x2="970" y2="628" stroke="#334155" stroke-width="4" marker-end="url(#f)"/>
+  <text x="948" y="580" text-anchor="end" font-size="17" fill="#0f172a">peligros de</text><text x="948" y="602" text-anchor="end" font-size="17" fill="#0f172a">cada ciudad y mes</text>
+  <rect x="825" y="635" width="290" height="140" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="970" y="690" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">Archivo de ciudades</text>
+  <text x="970" y="724" text-anchor="middle" font-size="20" fill="#b45309">Amazon S3</text>
+
+  <!-- Bedrock -->
+  <line x1="1098" y1="420" x2="1205" y2="292" stroke="#334155" stroke-width="4" marker-end="url(#f)"/>
+  <text x="1150" y="318" text-anchor="end" font-size="17" fill="#0f172a">plan para</text>
+  <text x="1150" y="340" text-anchor="end" font-size="17" fill="#0f172a">esta familia</text>
+  <rect x="1210" y="160" width="320" height="150" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="1370" y="215" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">Escritor del plan</text>
+  <text x="1370" y="249" text-anchor="middle" font-size="20" fill="#b45309">Amazon Bedrock</text>
+  <text x="1370" y="279" text-anchor="middle" font-size="17" fill="#475569">inteligencia artificial</text>
+
+  <!-- Polly -->
+  <line x1="1098" y1="500" x2="1205" y2="590" stroke="#334155" stroke-width="4" marker-end="url(#f)"/>
+  
+  <text x="1160" y="528" font-size="17" fill="#0f172a">plan en audio</text>
+  <rect x="1210" y="560" width="320" height="150" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="1370" y="615" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">Voz</text>
+  <text x="1370" y="649" text-anchor="middle" font-size="20" fill="#b45309">Amazon Polly</text>
+  <text x="1370" y="679" text-anchor="middle" font-size="17" fill="#475569">lee el plan en voz alta</text>
+</svg>
